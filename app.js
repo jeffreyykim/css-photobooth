@@ -6,6 +6,38 @@ const TEMPLATES = [
 ];
 
 const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
+const DECOR = [
+  { kind: 'chip', x: -3, y: 16, s: 120, r: -12, color: '#c4263a', label: 'CSS' },
+  { kind: 'chip', x: 5, y: 58, s: 64, r: 24, color: '#2456a6', label: '</>', far: true },
+  { kind: 'chip', x: 92, y: 33, s: 84, r: 8, color: '#1b1b1b', label: '{ }' },
+  { kind: 'chip', x: 85, y: 82, s: 104, r: -30, color: '#6b3fa0', label: '$' },
+  { kind: 'chip', x: 46, y: 95, s: 72, r: 40, color: '#c9a13a', label: '01', far: true, wide: true },
+  { kind: 'chip', x: 62, y: 18, s: 52, r: 0, color: '#c4263a', label: 'λ', far: true, wide: true },
+  { kind: 'card', x: 89, y: 6, s: 104, r: 16, rank: 'J', suit: '♣' },
+  { kind: 'card', x: -2, y: 76, s: 118, r: -22, rank: 'A', suit: '♥' },
+  { kind: 'card', x: 94, y: 58, s: 86, r: -9, rank: '10', suit: '♠', far: true },
+  { kind: 'card', x: 24, y: 88, s: 80, r: 12, rank: '7', suit: '♦', far: true, wide: true },
+  { kind: 'die', x: 8, y: 36, s: 54, r: -18, face: 3 },
+  { kind: 'die', x: 80, y: 52, s: 46, r: 22, face: 5, far: true, wide: true },
+  { kind: 'die', x: 12, y: 90, s: 40, r: 38, face: 6, far: true },
+  { kind: 'code', x: 3, y: 5, s: 15, r: -6, text: 'if (lucky) {', far: true, wide: true },
+  { kind: 'code', x: 62, y: 90, s: 15, r: 4, text: 'return jackpot;', far: true, wide: true },
+  { kind: 'code', x: 74, y: 22, s: 14, r: -4, text: '// all in', far: true, wide: true },
+  { kind: 'suit', x: 52, y: 40, s: 320, r: -14, text: '♠', far: true, wide: true },
+  { kind: 'suit', x: 30, y: 2, s: 120, r: 18, text: '♦', far: true, wide: true }
+];
+const PIPS = { 3: [[25, 25], [50, 50], [75, 75]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], 6: [[28, 22], [72, 22], [28, 50], [72, 50], [28, 78], [72, 78]] };
+function decorSvg(item) {
+  if (item.kind === 'chip') return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${item.color}" stroke="#0a0a0a" stroke-width="2"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f6efdc" stroke-width="10" stroke-dasharray="16.5 16.5"/><circle cx="50" cy="50" r="31" fill="none" stroke="#f6efdc" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"/><circle cx="50" cy="50" r="27" fill="${item.color}" stroke="rgba(0,0,0,.3)"/><text x="50" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="${item.label.length > 2 ? 15 : 20}" fill="#f6efdc">${item.label.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text></svg>`;
+  if (item.kind === 'card') { const red = item.suit === '♥' || item.suit === '♦'; const ink = red ? '#c4263a' : '#14110c'; return `<svg viewBox="0 0 70 100"><rect x="1" y="1" width="68" height="98" rx="7" fill="#f6efdc" stroke="#d8cdb0"/><g fill="${ink}" font-family="Playfair Display, Georgia, serif" font-weight="800"><text x="7" y="17" font-size="14">${item.rank}</text><text x="7" y="30" font-size="12">${item.suit}</text><text x="35" y="63" font-size="34" text-anchor="middle">${item.suit}</text><g transform="rotate(180 35 50)"><text x="7" y="17" font-size="14">${item.rank}</text><text x="7" y="30" font-size="12">${item.suit}</text></g></g></svg>`; }
+  if (item.kind === 'die') return `<svg viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="18" fill="#f6efdc" stroke="#cfc3a3" stroke-width="3"/>${PIPS[item.face].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="8" fill="${item.face === 5 ? '#c4263a' : '#14110c'}"/>`).join('')}</svg>`;
+  return item.text;
+}
+function renderDecor() {
+  const layer = $('#table-decor'); if (!layer) return;
+  layer.innerHTML = DECOR.map((item, index) => `<div class="decor decor-${item.kind}${item.far ? ' far' : ''}${item.wide ? ' wide-only' : ''}" style="--x:${item.x}%;--y:${item.y}%;--s:${item.s};--r:${item.r}deg;--d:${(index * -1.7).toFixed(1)}s">${decorSvg(item)}</div>`).join('');
+}
+
 const state = { template: null, photos: [null, null, null], current: 0, stream: null, mirror: true, reviewing: false };
 const $ = (selector) => document.querySelector(selector);
 const screens = { landing: $('#landing-screen'), camera: $('#camera-screen'), result: $('#result-screen') };
@@ -71,4 +103,4 @@ async function shareResult() { const status = $('#share-status'); if (!navigator
 document.addEventListener('click', (event) => { const action = event.target.closest('[data-action]')?.dataset.action; if (!action) return; if (action === 'start' || action === 'retry-camera') startCamera(); if (action === 'capture') countdownAndCapture(); if (action === 'upload-current') $('#upload-input').click(); if (action === 'continue-current') continueCurrentPhoto(); if (action === 'retake-current') retakeCurrentPhoto(); if (action === 'download') downloadResult(); if (action === 'share') shareResult(); if (action === 'change-template') { stopCamera(); showScreen('landing'); updateLandingAction(); } if (action === 'retake') { state.photos = [null, null, null]; updateLandingAction(); startCamera(); } if (action === 'home') { stopCamera(); state.photos = [null, null, null]; updateLandingAction(); showScreen('landing'); } });
 $('#upload-input').addEventListener('change', (event) => uploadPhoto(event.target.files[0]));
 $('#mirror-toggle').addEventListener('change', (event) => { state.mirror = event.target.checked; });
-renderTemplateCards(); setupCaptureList();
+renderDecor(); renderTemplateCards(); setupCaptureList();
