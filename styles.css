@@ -4,7 +4,7 @@
   --felt: #0d3326; --felt-hi: #17573f; --felt-deep: #071d15;
   --gold: #e3bd5b; --gold-hi: #f7dc8e; --gold-lo: #9c7a2a;
   --crimson: #c4263a; --cream: #f6efdc; --ink: #14110c;
-  --line: rgba(227,189,91,.28); --muted: #9fb7a8; --code: #8fe3b0;
+  --line: rgba(227,189,91,.28); --muted: #9fb7a8;
   --mono: 'JetBrains Mono', monospace; --display: 'Playfair Display', Georgia, serif;
 }
 body {
@@ -38,7 +38,7 @@ body:before {
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .intro { max-width: 760px; }
-.eyebrow { color: var(--code); text-transform: none; letter-spacing: .02em; font-size: .8rem; margin: 0 0 20px; }
+.eyebrow { color: var(--gold); letter-spacing: .14em; font-size: .75rem; margin: 0 0 20px; }
 .intro h1, .camera-copy h2, .result-copy h2 { font-family: var(--display); font-size: clamp(3.4rem,7vw,6.9rem); line-height: .92; letter-spacing: -.03em; margin: 0; font-weight: 800; color: var(--cream); text-shadow: 0 4px 0 var(--felt-deep); }
 .intro h1 em, .camera-copy h2 em, .result-copy h2 em { font-weight: 500; font-style: italic; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 4px 0 var(--felt-deep)); }
 .lede { color: var(--muted); max-width: 440px; line-height: 1.55; font-size: 1rem; margin: 28px 0 0; }
@@ -124,7 +124,7 @@ body:before {
 .share-status { color: var(--gold); font: .7rem var(--mono); min-height: 1em; }
 
 .footer { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .6rem; }
-.footer span:last-child { color: var(--code); }
+.footer span:last-child { color: var(--gold); }
 
 .capture-review { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 14px; margin-top: 26px; }
 .capture-review img { width: 86px; height: 64px; object-fit: cover; border: 2px solid var(--gold); border-radius: 6px; }
@@ -175,8 +175,6 @@ body:before {
 .decor { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * var(--k) * 1px); rotate: var(--r); filter: drop-shadow(0 10px 12px rgba(0,0,0,.45)); animation: bob 7s ease-in-out var(--d) infinite alternate; }
 .decor svg { display: block; width: 100%; height: auto; }
 .decor.far { opacity: .55; filter: blur(1.2px) drop-shadow(0 6px 8px rgba(0,0,0,.4)); }
-.decor-code { width: auto; font: 500 calc(var(--s) * var(--k) * 1px) var(--mono); color: var(--code); white-space: nowrap; filter: none; }
-.decor-code.far { opacity: .35; filter: none; }
 .decor-suit { width: auto; font: 800 calc(var(--s) * var(--k) * 1px)/1 var(--display); color: var(--gold); filter: none; }
 .decor-suit.far { opacity: .05; filter: none; }
 @keyframes bob { to { translate: 0 -14px; } }

@@ -7,12 +7,12 @@ const TEMPLATES = [
 
 const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
 const DECOR = [
-  { kind: 'chip', x: -3, y: 16, s: 120, r: -12, color: '#c4263a', label: 'CSS' },
-  { kind: 'chip', x: 5, y: 58, s: 64, r: 24, color: '#2456a6', label: '</>', far: true },
-  { kind: 'chip', x: 92, y: 33, s: 84, r: 8, color: '#1b1b1b', label: '{ }' },
-  { kind: 'chip', x: 85, y: 82, s: 104, r: -30, color: '#6b3fa0', label: '$' },
-  { kind: 'chip', x: 46, y: 95, s: 72, r: 40, color: '#c9a13a', label: '01', far: true, wide: true },
-  { kind: 'chip', x: 62, y: 18, s: 52, r: 0, color: '#c4263a', label: 'λ', far: true, wide: true },
+  { kind: 'chip', x: -3, y: 16, s: 120, r: -12, color: '#c4263a', label: '100' },
+  { kind: 'chip', x: 5, y: 58, s: 64, r: 24, color: '#2456a6', label: '5', far: true },
+  { kind: 'chip', x: 92, y: 33, s: 84, r: 8, color: '#1b1b1b', label: '25' },
+  { kind: 'chip', x: 85, y: 82, s: 104, r: -30, color: '#6b3fa0', label: '500' },
+  { kind: 'chip', x: 46, y: 95, s: 72, r: 40, color: '#c9a13a', label: '1K', far: true, wide: true },
+  { kind: 'chip', x: 62, y: 18, s: 52, r: 0, color: '#c4263a', label: '10', far: true, wide: true },
   { kind: 'card', x: 89, y: 6, s: 104, r: 16, rank: 'J', suit: '♣' },
   { kind: 'card', x: -2, y: 76, s: 118, r: -22, rank: 'A', suit: '♥' },
   { kind: 'card', x: 94, y: 58, s: 86, r: -9, rank: '10', suit: '♠', far: true },
@@ -20,9 +20,9 @@ const DECOR = [
   { kind: 'die', x: 8, y: 36, s: 54, r: -18, face: 3 },
   { kind: 'die', x: 80, y: 52, s: 46, r: 22, face: 5, far: true, wide: true },
   { kind: 'die', x: 12, y: 90, s: 40, r: 38, face: 6, far: true },
-  { kind: 'code', x: 3, y: 5, s: 15, r: -6, text: 'if (lucky) {', far: true, wide: true },
-  { kind: 'code', x: 62, y: 90, s: 15, r: 4, text: 'return jackpot;', far: true, wide: true },
-  { kind: 'code', x: 74, y: 22, s: 14, r: -4, text: '// all in', far: true, wide: true },
+  { kind: 'suit', x: 2, y: 2, s: 90, r: -16, text: '♥', far: true, wide: true },
+  { kind: 'card', x: 62, y: 86, s: 76, r: -16, rank: 'K', suit: '♠', far: true, wide: true },
+  { kind: 'suit', x: 74, y: 20, s: 110, r: 12, text: '♣', far: true, wide: true },
   { kind: 'suit', x: 52, y: 40, s: 320, r: -14, text: '♠', far: true, wide: true },
   { kind: 'suit', x: 30, y: 2, s: 120, r: 18, text: '♦', far: true, wide: true }
 ];
