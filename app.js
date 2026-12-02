@@ -5,12 +5,13 @@ const TEMPLATES = [
   { id: 'shells', name: 'Purple shells', file: '3.png', slots: [{ x: 40, y: 86, w: 512, h: 515 }, { x: 40, y: 631, w: 512, h: 515 }, { x: 40, y: 1168, w: 512, h: 515 }] }
 ];
 
+const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
 const state = { template: null, photos: [null, null, null], current: 0, stream: null, mirror: true, reviewing: false };
 const $ = (selector) => document.querySelector(selector);
 const screens = { landing: $('#landing-screen'), camera: $('#camera-screen'), result: $('#result-screen') };
 
 function showScreen(name) { Object.values(screens).forEach((screen) => screen.classList.remove('active')); screens[name].classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function updateLandingAction() { $('.landing-cta').firstChild.textContent = state.photos.some(Boolean) ? 'Use this frame' : 'Choose a frame to begin'; }
+function updateLandingAction() { $('.landing-cta').firstChild.textContent = state.photos.some(Boolean) ? 'Deal me in' : 'Pick a card to begin'; }
 function makeFallbackTemplate(template) {
   const canvas = document.createElement('canvas'); canvas.width = TEMPLATE_SIZE.width; canvas.height = TEMPLATE_SIZE.height;
   const ctx = canvas.getContext('2d'); ctx.fillStyle = template.id === 'bbq' ? '#b9def0' : template.id === 'shells' ? '#f4ead3' : '#111514'; ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -23,12 +24,12 @@ function templateImage(template) { const image = new Image(); image.src = templa
 function renderTemplateCards() {
   const grid = $('#template-grid');
   TEMPLATES.forEach((template, index) => {
-    const card = document.createElement('button'); card.className = 'template-card'; card.dataset.template = template.id; card.innerHTML = `<img class="template-thumb" alt="${template.name} template preview"><span class="template-meta"><span>${String(index + 1).padStart(2, '0')} / ${template.name}</span><span>Select frame</span></span>`;
+    const card = document.createElement('button'); card.className = 'template-card'; card.dataset.template = template.id; const pip = CARD_PIPS[index % CARD_PIPS.length]; card.classList.toggle('red-suit', pip.red); card.innerHTML = `<span class="card-pip" aria-hidden="true">${pip.rank}<br>${pip.suit}</span><img class="template-thumb" alt="${template.name} template preview"><span class="template-meta"><span>${template.name}</span></span><span class="card-pip card-pip-bottom" aria-hidden="true">${pip.rank}<br>${pip.suit}</span>`;
     const image = card.querySelector('img'); image.src = template.file; image.onerror = () => { image.src = makeFallbackTemplate(template); image.dataset.fallback = 'true'; };
     card.addEventListener('click', () => { state.template = template; document.querySelectorAll('.template-card').forEach((item) => item.classList.remove('selected')); card.classList.add('selected'); $('.landing-cta').disabled = false; updateLandingAction(); }); grid.append(card);
   });
 }
-function updateCaptureList() { document.querySelectorAll('.capture-slot').forEach((slot, index) => { slot.classList.toggle('active', index === state.current); slot.classList.toggle('done', Boolean(state.photos[index])); slot.querySelector('.slot-text').textContent = state.photos[index] ? 'Captured' : `Photo ${String(index + 1).padStart(2, '0')}`; }); $('#progress-label').textContent = `PHOTO ${String(state.current + 1).padStart(2, '0')} / 03`; }
+function updateCaptureList() { document.querySelectorAll('.capture-slot').forEach((slot, index) => { slot.classList.toggle('active', index === state.current); slot.classList.toggle('done', Boolean(state.photos[index])); slot.querySelector('.slot-text').textContent = state.photos[index] ? 'Captured' : `Photo ${String(index + 1).padStart(2, '0')}`; }); $('#progress-label').textContent = `SPIN ${String(state.current + 1).padStart(2, '0')} / 03`; }
 function setupCaptureList() { $('#capture-list').innerHTML = [1, 2, 3].map((number) => `<div class="capture-slot"><span class="slot-number">${number}</span><span class="slot-text">Photo ${String(number).padStart(2, '0')}</span></div>`).join(''); }
 async function startCamera() {
   if (state.photos.every(Boolean)) { await renderResult(); showScreen('result'); return; }
