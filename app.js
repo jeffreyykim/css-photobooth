@@ -1,8 +1,8 @@
 const TEMPLATE_SIZE = { width: 591, height: 1772 };
 const TEMPLATES = [
-  { id: 'plain', name: 'Plain / classic', file: '1.png', slots: [{ x: 28, y: 233, w: 534, h: 366 }, { x: 28, y: 613, w: 534, h: 366 }, { x: 28, y: 994, w: 534, h: 366 }] },
+  { id: 'shells', name: 'Purple shells', file: '1.png', slots: [{ x: 28, y: 233, w: 534, h: 366 }, { x: 28, y: 613, w: 534, h: 366 }, { x: 28, y: 994, w: 534, h: 366 }] },
   { id: 'bbq', name: 'Welcome Back BBQ', file: '2.png', slots: [{ x: 28, y: 233, w: 534, h: 366 }, { x: 28, y: 613, w: 534, h: 366 }, { x: 28, y: 994, w: 534, h: 366 }] },
-  { id: 'shells', name: 'Purple shells', file: '3.png', slots: [{ x: 40, y: 86, w: 512, h: 515 }, { x: 40, y: 631, w: 512, h: 515 }, { x: 40, y: 1168, w: 512, h: 515 }] }
+  { id: 'plain', name: 'Plain / classic', file: '3.png', slots: [{ x: 40, y: 86, w: 512, h: 515 }, { x: 40, y: 631, w: 512, h: 515 }, { x: 40, y: 1168, w: 512, h: 515 }] }
 ];
 
 const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
