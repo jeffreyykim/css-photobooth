@@ -1,8 +1,8 @@
 const TEMPLATE_SIZE = { width: 591, height: 1772 };
 const TEMPLATES = [
-  { id: 'marquee', name: 'Marquee', file: '1.png', bg: '#000000', ink: '#ffface', slots: [{ x: 29, y: 175, w: 532, h: 329, key: [0, 0, 0] }, { x: 34, y: 595, w: 519, h: 361, key: [9, 7, 1] }, { x: 0, y: 1049, w: 591, h: 442, key: [217, 33, 27] }] },
-  { id: 'high-roller', name: 'High roller', file: '2.png', bg: '#5b1d42', ink: '#f3c6e0', slots: [{ x: 28, y: 270, w: 534, h: 355 }, { x: 28, y: 655, w: 534, h: 355 }, { x: 28, y: 1040, w: 534, h: 355 }] },
-  { id: 'classic', name: 'Classic', file: '3.png', bg: '#fbfbfb', ink: '#14110c', slots: [{ x: 28, y: 234, w: 534, h: 400 }, { x: 28, y: 658, w: 534, h: 400 }, { x: 28, y: 1082, w: 534, h: 400 }] }
+  { id: 'marquee', name: 'Marquee', file: 'cogsino-1.png', bg: '#000000', ink: '#ffface', slots: [{ x: 29, y: 175, w: 532, h: 329, key: [0, 0, 0] }, { x: 34, y: 595, w: 519, h: 361, key: [9, 7, 1] }, { x: 0, y: 1049, w: 591, h: 442, key: [217, 33, 27] }] },
+  { id: 'high-roller', name: 'High roller', file: 'cogsino-2.png', bg: '#5b1d42', ink: '#f3c6e0', slots: [{ x: 28, y: 270, w: 534, h: 355 }, { x: 28, y: 655, w: 534, h: 355 }, { x: 28, y: 1040, w: 534, h: 355 }] },
+  { id: 'classic', name: 'Classic', file: 'cogsino-3.png', bg: '#fbfbfb', ink: '#14110c', slots: [{ x: 28, y: 234, w: 534, h: 400 }, { x: 28, y: 658, w: 534, h: 400 }, { x: 28, y: 1082, w: 534, h: 400 }] }
 ];
 
 const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
