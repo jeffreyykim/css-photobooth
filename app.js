@@ -1,8 +1,8 @@
 const TEMPLATE_SIZE = { width: 591, height: 1772 };
 const TEMPLATES = [
-  { id: 'shells', name: 'Purple shells', file: '1.png', slots: [{ x: 28, y: 233, w: 534, h: 366 }, { x: 28, y: 613, w: 534, h: 366 }, { x: 28, y: 994, w: 534, h: 366 }] },
-  { id: 'bbq', name: 'Welcome Back BBQ', file: '2.png', slots: [{ x: 28, y: 233, w: 534, h: 366 }, { x: 28, y: 613, w: 534, h: 366 }, { x: 28, y: 994, w: 534, h: 366 }] },
-  { id: 'plain', name: 'Plain / classic', file: '3.png', slots: [{ x: 40, y: 86, w: 512, h: 515 }, { x: 40, y: 631, w: 512, h: 515 }, { x: 40, y: 1168, w: 512, h: 515 }] }
+  { id: 'marquee', name: 'Marquee', file: '1.png', bg: '#000000', ink: '#ffface', slots: [{ x: 29, y: 175, w: 532, h: 329, key: [0, 0, 0] }, { x: 34, y: 595, w: 519, h: 361, key: [9, 7, 1] }, { x: 0, y: 1049, w: 591, h: 442, key: [217, 33, 27] }] },
+  { id: 'high-roller', name: 'High roller', file: '2.png', bg: '#5b1d42', ink: '#f3c6e0', slots: [{ x: 28, y: 270, w: 534, h: 355 }, { x: 28, y: 655, w: 534, h: 355 }, { x: 28, y: 1040, w: 534, h: 355 }] },
+  { id: 'classic', name: 'Classic', file: '3.png', bg: '#fbfbfb', ink: '#14110c', slots: [{ x: 28, y: 234, w: 534, h: 400 }, { x: 28, y: 658, w: 534, h: 400 }, { x: 28, y: 1082, w: 534, h: 400 }] }
 ];
 
 const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
@@ -46,18 +46,52 @@ function showScreen(name) { Object.values(screens).forEach((screen) => screen.cl
 function updateLandingAction() { $('.landing-cta').firstChild.textContent = state.photos.some(Boolean) ? 'Deal me in' : 'Pick a card to begin'; }
 function makeFallbackTemplate(template) {
   const canvas = document.createElement('canvas'); canvas.width = TEMPLATE_SIZE.width; canvas.height = TEMPLATE_SIZE.height;
-  const ctx = canvas.getContext('2d'); ctx.fillStyle = template.id === 'bbq' ? '#b9def0' : template.id === 'shells' ? '#f4ead3' : '#111514'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = template.id === 'plain' ? '#f2ede4' : '#252c28'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('UBC CSS', 32, 70);
-  ctx.font = 'bold 34px sans-serif'; ctx.fillText(template.id === 'bbq' ? 'WELCOME BACK BBQ' : template.id === 'shells' ? 'CSS SUMMER' : 'PHOTO STRIP', 30, 174);
-  ctx.strokeStyle = template.id === 'plain' ? '#f2ede4' : '#766d5f'; ctx.lineWidth = 5; template.slots.forEach((slot) => ctx.strokeRect(slot.x, slot.y, slot.w, slot.h));
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = template.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = template.ink; ctx.font = 'bold 26px sans-serif'; ctx.fillText('UBC CSS', 32, 70);
+  ctx.font = 'bold 34px sans-serif'; ctx.fillText('COG-SINO 2026', 30, 150);
   return canvas.toDataURL();
 }
-function templateImage(template) { const image = new Image(); image.src = template.file; return image; }
+const SUITS = ['♠', '♥', '♦'];
+function makePlaceholder(slot, index) {
+  const canvas = document.createElement('canvas'); canvas.width = slot.w; canvas.height = slot.h; const ctx = canvas.getContext('2d');
+  const felt = ctx.createRadialGradient(slot.w / 2, slot.h * .45, 10, slot.w / 2, slot.h / 2, Math.max(slot.w, slot.h) * .75);
+  felt.addColorStop(0, '#1d5a42'); felt.addColorStop(.55, '#0d3326'); felt.addColorStop(1, '#03110b'); ctx.fillStyle = felt; ctx.fillRect(0, 0, slot.w, slot.h);
+  ctx.save(); ctx.strokeStyle = 'rgba(227,189,91,.09)'; ctx.lineWidth = 1; for (let d = -slot.h; d < slot.w + slot.h; d += 26) { ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + slot.h, slot.h); ctx.moveTo(d, slot.h); ctx.lineTo(d + slot.h, 0); ctx.stroke(); } ctx.restore();
+  const inset = Math.round(Math.min(slot.w, slot.h) * .07); ctx.strokeStyle = '#e3bd5b'; ctx.lineWidth = 3; ctx.strokeRect(inset, inset, slot.w - inset * 2, slot.h - inset * 2);
+  ctx.setLineDash([6, 8]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(247,220,142,.55)'; ctx.strokeRect(inset + 9, inset + 9, slot.w - inset * 2 - 18, slot.h - inset * 2 - 18); ctx.setLineDash([]);
+  const suit = SUITS[index % SUITS.length]; const red = suit !== '♠'; const size = Math.min(slot.w, slot.h);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(247,220,142,.55)'; ctx.shadowBlur = 24;
+  ctx.fillStyle = red ? '#c4263a' : '#f6efdc'; ctx.font = `800 ${Math.round(size * .42)}px 'Playfair Display', Georgia, serif`; ctx.fillText(suit, slot.w / 2, slot.h * .44);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#e3bd5b'; ctx.font = `500 ${Math.round(size * .06)}px 'JetBrains Mono', monospace`; ctx.fillText(`PHOTO ${String(index + 1).padStart(2, '0')}`, slot.w / 2, slot.h * .8);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `800 ${Math.round(size * .075)}px 'Playfair Display', Georgia, serif`; ctx.fillStyle = red ? '#c4263a' : '#f6efdc'; ctx.fillText(suit, inset + 16, inset + 14);
+  return canvas;
+}
+// Draw source into a slot. Template pixels that do not match the slot's key colour (overlapping art) stay on top.
+function compositeSlot(ctx, source, slot) {
+  const sw = source.naturalWidth || source.width; const sh = source.naturalHeight || source.height;
+  const layer = document.createElement('canvas'); layer.width = slot.w; layer.height = slot.h; const lctx = layer.getContext('2d');
+  const scale = Math.max(slot.w / sw, slot.h / sh); lctx.drawImage(source, (slot.w - sw * scale) / 2, (slot.h - sh * scale) / 2, sw * scale, sh * scale);
+  if (!slot.key) { ctx.drawImage(layer, slot.x, slot.y); return; }
+  const base = ctx.getImageData(slot.x, slot.y, slot.w, slot.h); const top = lctx.getImageData(0, 0, slot.w, slot.h); const [kr, kg, kb] = slot.key;
+  for (let i = 0; i < base.data.length; i += 4) {
+    const dist = Math.abs(base.data[i] - kr) + Math.abs(base.data[i + 1] - kg) + Math.abs(base.data[i + 2] - kb);
+    const keep = Math.min(1, Math.max(0, (dist - 60) / 90));
+    for (let c = 0; c < 3; c += 1) base.data[i + c] = base.data[i + c] * keep + top.data[i + c] * (1 - keep);
+  }
+  ctx.putImageData(base, slot.x, slot.y);
+}
+function loadImage(src) { return new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = src; }); }
+async function composeStrip(template, photos) {
+  const canvas = document.createElement('canvas'); canvas.width = TEMPLATE_SIZE.width; canvas.height = TEMPLATE_SIZE.height; const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const frame = await loadImage(template.file).catch(() => loadImage(makeFallbackTemplate(template))); ctx.drawImage(frame, 0, 0);
+  for (let index = 0; index < template.slots.length; index += 1) { const source = photos[index] ? await loadImage(photos[index]) : makePlaceholder(template.slots[index], index); compositeSlot(ctx, source, template.slots[index]); }
+  return canvas;
+}
 function renderTemplateCards() {
   const grid = $('#template-grid');
   TEMPLATES.forEach((template, index) => {
     const card = document.createElement('button'); card.className = 'template-card'; card.dataset.template = template.id; const pip = CARD_PIPS[index % CARD_PIPS.length]; card.classList.toggle('red-suit', pip.red); card.innerHTML = `<span class="card-pip" aria-hidden="true">${pip.rank}<br>${pip.suit}</span><img class="template-thumb" alt="${template.name} template preview"><span class="template-meta"><span>${template.name}</span></span><span class="card-pip card-pip-bottom" aria-hidden="true">${pip.rank}<br>${pip.suit}</span>`;
-    const image = card.querySelector('img'); image.src = template.file; image.onerror = () => { image.src = makeFallbackTemplate(template); image.dataset.fallback = 'true'; };
+    const image = card.querySelector('img'); document.fonts.ready.then(() => composeStrip(template, [])).then((strip) => { image.src = strip.toDataURL('image/jpeg', .85); });
     card.addEventListener('click', () => { state.template = template; document.querySelectorAll('.template-card').forEach((item) => item.classList.remove('selected')); card.classList.add('selected'); $('.landing-cta').disabled = false; updateLandingAction(); }); grid.append(card);
   });
 }
@@ -95,8 +129,7 @@ function retakeCurrentPhoto() { state.photos[state.current] = null; state.review
 function advanceAfterCapture() { showCaptureReview(); }
 function uploadPhoto(file) { if (!file) return; const reader = new FileReader(); reader.onload = () => { state.photos[state.current] = reader.result; showCaptureReview(); }; reader.readAsDataURL(file); }
 function stopCamera() { if (state.stream) { state.stream.getTracks().forEach((track) => track.stop()); state.stream = null; } $('#camera-video').srcObject = null; }
-function drawCover(ctx, image, slot) { const scale = Math.max(slot.w / image.naturalWidth, slot.h / image.naturalHeight); const width = image.naturalWidth * scale; const height = image.naturalHeight * scale; ctx.save(); ctx.beginPath(); ctx.rect(slot.x, slot.y, slot.w, slot.h); ctx.clip(); ctx.drawImage(image, slot.x + (slot.w - width) / 2, slot.y + (slot.h - height) / 2, width, height); ctx.restore(); }
-async function renderResult() { const canvas = $('#result-canvas'); const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); const templateImageElement = templateImage(state.template); await new Promise((resolve) => { templateImageElement.onload = resolve; templateImageElement.onerror = () => { const fallback = new Image(); fallback.onload = () => { ctx.drawImage(fallback, 0, 0); resolve(); }; fallback.src = makeFallbackTemplate(state.template); }; }); if (templateImageElement.complete && templateImageElement.naturalWidth) ctx.drawImage(templateImageElement, 0, 0); for (let index = 0; index < state.photos.length; index += 1) { if (!state.photos[index]) continue; const photo = new Image(); await new Promise((resolve) => { photo.onload = () => { drawCover(ctx, photo, state.template.slots[index]); resolve(); }; photo.src = state.photos[index]; }); } }
+async function renderResult() { const strip = await composeStrip(state.template, state.photos); const canvas = $('#result-canvas'); const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(strip, 0, 0); }
 function downloadResult() { const link = document.createElement('a'); link.download = `ubc-css-photo-strip-${state.template.id}.png`; link.href = $('#result-canvas').toDataURL('image/png'); link.click(); }
 async function shareResult() { const status = $('#share-status'); if (!navigator.share) { status.textContent = 'Sharing is not supported here. Download the PNG instead.'; return; } const blob = await new Promise((resolve) => $('#result-canvas').toBlob(resolve, 'image/png')); const file = new File([blob], 'ubc-css-photo-strip.png', { type: 'image/png' }); try { await navigator.share({ title: 'My UBC CSS photo strip', files: [file] }); } catch (error) { if (error.name !== 'AbortError') status.textContent = 'Could not share this strip from your browser.'; } }
 
