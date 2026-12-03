@@ -5,7 +5,6 @@ const TEMPLATES = [
   { id: 'classic', name: 'Classic', file: 'cogsino-3.png', bg: '#fbfbfb', ink: '#14110c', slots: [{ x: 28, y: 234, w: 534, h: 400 }, { x: 28, y: 658, w: 534, h: 400 }, { x: 28, y: 1082, w: 534, h: 400 }] }
 ];
 
-const CARD_PIPS = [{ rank: 'A', suit: '♠', red: false }, { rank: 'K', suit: '♥', red: true }, { rank: 'Q', suit: '♦', red: true }];
 const DECOR = [
   { kind: 'chip', x: -3, y: 16, s: 120, r: -12, color: '#c4263a', label: '100' },
   { kind: 'chip', x: 5, y: 58, s: 64, r: 24, color: '#2456a6', label: '5', far: true },
@@ -43,7 +42,7 @@ const $ = (selector) => document.querySelector(selector);
 const screens = { landing: $('#landing-screen'), camera: $('#camera-screen'), result: $('#result-screen') };
 
 function showScreen(name) { Object.values(screens).forEach((screen) => screen.classList.remove('active')); screens[name].classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function updateLandingAction() { $('.landing-cta').firstChild.textContent = state.photos.some(Boolean) ? 'Deal me in' : 'Pick a card to begin'; }
+function updateLandingAction() { $('.landing-cta').firstChild.textContent = state.photos.some(Boolean) ? 'Deal me in' : 'Pick a frame to begin'; }
 function makeFallbackTemplate(template) {
   const canvas = document.createElement('canvas'); canvas.width = TEMPLATE_SIZE.width; canvas.height = TEMPLATE_SIZE.height;
   const ctx = canvas.getContext('2d'); ctx.fillStyle = template.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -90,7 +89,7 @@ async function composeStrip(template, photos) {
 function renderTemplateCards() {
   const grid = $('#template-grid');
   TEMPLATES.forEach((template, index) => {
-    const card = document.createElement('button'); card.className = 'template-card'; card.dataset.template = template.id; const pip = CARD_PIPS[index % CARD_PIPS.length]; card.classList.toggle('red-suit', pip.red); card.innerHTML = `<span class="card-pip" aria-hidden="true">${pip.rank}<br>${pip.suit}</span><img class="template-thumb" alt="${template.name} template preview"><span class="template-meta"><span>${template.name}</span></span><span class="card-pip card-pip-bottom" aria-hidden="true">${pip.rank}<br>${pip.suit}</span>`;
+    const card = document.createElement('button'); card.className = 'template-card'; card.dataset.template = template.id; card.innerHTML = `<img class="template-thumb" alt="${template.name} template preview"><span class="template-meta">${template.name}</span>`;
     const image = card.querySelector('img'); document.fonts.ready.then(() => composeStrip(template, [])).then((strip) => { image.src = strip.toDataURL('image/jpeg', .85); });
     card.addEventListener('click', () => { state.template = template; document.querySelectorAll('.template-card').forEach((item) => item.classList.remove('selected')); card.classList.add('selected'); $('.landing-cta').disabled = false; updateLandingAction(); }); grid.append(card);
   });
